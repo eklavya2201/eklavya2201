@@ -4,6 +4,77 @@ I like building the thing between "that looks
 interesting" and "it's running on my machine". Most of what's below started as
 something I was annoyed by.
 
+**AI engineer.** I build production LLM systems: agents, fine-tuned open models,
+RAG, voice, evals and the infrastructure that runs them. B.Tech Computer
+Engineering at Thakur College (TCET), Mumbai, graduating 2028.
+
+## Work (the code is private, so here's what it does)
+
+### Aatreus · Founding Member, AI Engineer · Feb 2026 – Sep 2026
+**[ANTIHORIZN](https://antihorizn.com)** (formerly Synqit): prompt to product for
+hardware. One prompt returns the 3D model, schematic, placed and routed PCB,
+Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://app.antihorizn.com).
+
+- **Agent:** plan → build → check loop with per-step tool policies and resumable
+  SSE streaming. The model judges and code enforces: 85 schematic, 12 layout and 8
+  mechanical rules feed an error-only self-correction loop.
+- **Faraday, our own CAD model:** QLoRA fine-tune of Qwen2.5-Coder-14B on 16.5k
+  verifier-filtered rows. Scored **42/48 vs GPT-5.1's 35/48** on a 7-model
+  CadQuery benchmark at about half the cost per part. Served on vLLM (AWQ + LoRA)
+  on a GCP L4 behind an OpenAI-compatible gateway.
+- **Planner model:** Qwen3-VL-8B LoRA, **60/60 valid tool calls** on held-out data
+  vs GPT-5.1's 58/60.
+- **Parts library, 307 → 26,721 parts:** 213k JLC/LCSC candidates filtered by
+  KiCad pin/footprint match, stock, rule checks and a per-part test board that has
+  to auto-route. Nightly GitHub Action, plus a demand report mined from real prompts.
+- **PCB engine:** force-directed placement that never stacks parts, an in-house
+  A* router (rip-up, ground fan-out, thermal vias, 4-layer stitching),
+  FreeRouting + KiCad DRC, Gerber / Excellon / STEP / KiCad export, and 1,100+ 3D
+  part models checked against their pads in CI.
+- **Physics:** voxel-FEA topology optimisation took a drone arm from **38.5 g to
+  12.0 g (−69%)**. Lattice-Boltzmann airflow preview, aero reshaping (−90% drag on
+  a boxy canopy) and an LLM design review grounded in measured facts, ~$0.01 a check.
+- **Production:** Docker + Caddy on GCP, backups and disk alerts, subscriptions
+  with signed webhooks and nightly reconciliation, an admin dashboard with undo,
+  CI with 727 tests and 62 regression guards.
+- **AI meeting assistant:** Windows app with dual-channel Deepgram transcription,
+  Pinecone RAG over the user's documents and seven OAuth2 integrations (Gmail,
+  Calendar, Drive, HubSpot, Salesforce, Slack, Notion).
+
+<sub>Python · TypeScript · React 19 · FastAPI · vLLM · PEFT/QLoRA · CadQuery · KiCad · GCP</sub>
+
+### UPSY Technologies · Software Engineer (AI/ML), Contract · May 2026 – Nov 2026
+Education loans and higher-ed ([upsy.in](https://upsy.in)).
+
+- **Sales agent:** real-time agentic assistant (Python, FastAPI, async) with a
+  **Qdrant RAG** pipeline, embeddings and long-term memory; Deepgram speech-to-text
+  for live call coaching; OAuth2 CRM sync with Salesforce, Zoho and LeadSquared.
+- **Loan agent:** multimodal voice agent that joins Meet / Zoom / Teams calls and
+  reads the shared screen to guide applicants through lender portals. Streaming
+  inference and incremental TTS cut time-to-first-response by ~60%.
+- **Phone line:** multilingual loan agent on a real number (Vobiz telephony,
+  Sarvam STT/TTS) that detects Hindi, Marathi, Telugu or English by itself, at
+  about ₹7.5 per 4-minute call.
+- **Document intelligence:** PAN, Aadhaar, ITR and bank statements read with
+  Claude / OpenRouter and a Tesseract OCR fallback, with salary-vs-bank-statement
+  cross-checks and LLM evals.
+
+<sub>Python · Node.js · FastAPI · Qdrant · Deepgram · Sarvam · Claude · AWS S3</sub>
+
+### Super Sheldon · Full-Stack Developer · Dec 2025 – Feb 2026
+- Built [ForceX](https://github.com/eklavya2201/ForceX): file sharing with
+  one-time view/download links, expiry, passcodes and sender revocation; atomic
+  single-use tokens, hashed links and access audits; watermarked browser viewing
+  plus Windows and Android clients that block screenshots.
+
+### Skills
+**AI:** LLM agents, tool calling, RAG, multimodal / vision, speech-to-text, OCR,
+LLM evals, prompt routing · **Training & serving:** LoRA / QLoRA, PEFT,
+Transformers, vLLM, AWQ / FP8, synthetic data, benchmarks · **Languages:**
+Python, TypeScript, JavaScript, Java, C#, C/C++, SQL · **Backend:** FastAPI,
+Node.js, Spring Boot, .NET, REST, WebSockets, SSE, MCP, OAuth2 · **Data & cloud:**
+Qdrant, Pinecone, PostgreSQL, SQLite, GCP (L4 GPUs), AWS, Docker, CI/CD
+
 ## The one I'm proudest of
 
 ### [breakinggood](https://github.com/eklavya2201/breakinggood) — one command, any URL
@@ -98,12 +169,8 @@ Rules-first NSE trading agent, backtested before it's allowed near money.<br/>
 </tr>
 </table>
 
-Outside GitHub I've worked on production AI at early-stage startups: voice
-agents that run real sales and loan-document calls, and a fine-tuned code model
-(Qwen2.5-Coder-14B + LoRA) that writes CAD for hardware.
-
 ---
 
-<sub>[x.com/eklavya221](https://x.com/eklavya221) · [dev.to](https://dev.to/eklavya_pandey_163f26590b) · Mumbai</sub>
+<sub>[LinkedIn](https://linkedin.com/in/eklavya22) · [x.com/eklavya221](https://x.com/eklavya221) · [dev.to](https://dev.to/eklavya_pandey_163f26590b) · Mumbai</sub>
 
 <sub>If you're stuck getting some repo to run, try `npx breakinggood <url>` and open an issue when it doesn't work. That's how it gets better.</sub>
