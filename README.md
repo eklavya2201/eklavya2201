@@ -11,7 +11,7 @@ Engineering at Thakur College (TCET), Mumbai, graduating 2028.
 ## Work (the code is private, so here's what it does)
 
 ### Aatreus · Founding Member, AI Engineer · Feb 2026 – Sep 2026
-**[ANTIHORIZN](https://antihorizn.com)** (formerly Synqit): prompt to product for
+**[ANTIHORIZN](https://antihorizn.com)**: prompt to product for
 hardware. One prompt returns the 3D model, schematic, placed and routed PCB,
 Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://app.antihorizn.com).
 
@@ -43,7 +43,7 @@ Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://
 
 <sub>Python · TypeScript · React 19 · FastAPI · vLLM · PEFT/QLoRA · CadQuery · KiCad · GCP</sub>
 
-### UPSY Technologies · Software Engineer (AI/ML), Contract · May 2026 – Nov 2026
+### UPSY Technologies · Software Engineer (AI/ML) · May 2026 – Nov 2026
 Education loans and higher-ed ([upsy.in](https://upsy.in)).
 
 - **Sales agent:** real-time agentic assistant (Python, FastAPI, async) with a
