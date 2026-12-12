@@ -43,7 +43,6 @@ Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://
 
 <sub>Python · TypeScript · React 19 · FastAPI · vLLM · PEFT/QLoRA · CadQuery · KiCad · GCP</sub>
 
-### UPSY Technologies · Software Engineer (AI/ML) · May 2026 – Nov 2026
 Education loans and higher-ed ([upsy.in](https://upsy.in)).
 
 - **Sales agent:** real-time agentic assistant (Python, FastAPI, async) with a
