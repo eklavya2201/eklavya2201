@@ -10,7 +10,7 @@ Engineering at Thakur College (TCET), Mumbai, graduating 2028.
 
 ## Work (the code is private, so here's what it does)
 
-### Aatreus · Founding Member, AI Engineer · Feb 2026 – Sep 2026
+### ANTIHORIZN · Founding Member, AI Engineer · Feb 2026 – Sep 2026
 **[ANTIHORIZN](https://antihorizn.com)**: prompt to product for
 hardware. One prompt returns the 3D model, schematic, placed and routed PCB,
 Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://app.antihorizn.com).
