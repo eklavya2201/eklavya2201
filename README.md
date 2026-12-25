@@ -4,77 +4,89 @@ I like building the thing between "that looks
 interesting" and "it's running on my machine". Most of what's below started as
 something I was annoyed by.
 
-**AI engineer.** I build production LLM systems: agents, fine-tuned open models,
-RAG, voice, evals and the infrastructure that runs them. B.Tech Computer
-Engineering at Thakur College (TCET), Mumbai, graduating 2028.
+**AI engineer who starts from the business problem:** where users drop off, what a
+task costs, what slows a team down. Then I build the fix, ship it and measure it.
+LLM agents, voice AI, RAG, fine-tuned open models, evals and the product around
+them. B.Tech Computer Engineering at Thakur College (TCET), Mumbai, graduating 2028.
 
-## Work (the code is private, so here's what it does)
+## Work (the company code is private, so here's what it does)
 
-### ANTIHORIZN · Founding Member, AI Engineer · Feb 2026 – Sep 2026
-**[ANTIHORIZN](https://antihorizn.com)**: prompt to product for
-hardware. One prompt returns the 3D model, schematic, placed and routed PCB,
-Gerbers, BOM, build guide, firmware and the parts to buy. [Live studio](https://app.antihorizn.com).
+### Upsy Technologies · Software Engineer (AI/ML) · Jul 2026 – Present
+Education loans and higher-ed: [upsy.in](https://upsy.in) · [UPSY Higher Ed](https://highered.upsy.in)
 
-- **Agent:** plan → build → check loop with per-step tool policies and resumable
-  SSE streaming. The model judges and code enforces: 85 schematic, 12 layout and 8
-  mechanical rules feed an error-only self-correction loop.
-- **Faraday, our own CAD model:** QLoRA fine-tune of Qwen2.5-Coder-14B on 16.5k
-  verifier-filtered rows. Scored **42/48 vs GPT-5.1's 35/48** on a 7-model
-  CadQuery benchmark at about half the cost per part. Served on vLLM (AWQ + LoRA)
-  on a GCP L4 behind an OpenAI-compatible gateway.
-- **Planner model:** Qwen3-VL-8B LoRA, **60/60 valid tool calls** on held-out data
-  vs GPT-5.1's 58/60.
-- **Parts library, 307 → 26,721 parts:** 213k JLC/LCSC candidates filtered by
-  KiCad pin/footprint match, stock, rule checks and a per-part test board that has
-  to auto-route. Nightly GitHub Action, plus a demand report mined from real prompts.
-- **PCB engine:** force-directed placement that never stacks parts, an in-house
-  A* router (rip-up, ground fan-out, thermal vias, 4-layer stitching),
-  FreeRouting + KiCad DRC, Gerber / Excellon / STEP / KiCad export, and 1,100+ 3D
-  part models checked against their pads in CI.
-- **Physics:** voxel-FEA topology optimisation took a drone arm from **38.5 g to
-  12.0 g (−69%)**. Lattice-Boltzmann airflow preview, aero reshaping (−90% drag on
-  a boxy canopy) and an LLM design review grounded in measured facts, ~$0.01 a check.
-- **Production:** Docker + Caddy on GCP, backups and disk alerts, subscriptions
-  with signed webhooks and nightly reconciliation, an admin dashboard with undo,
-  CI with 727 tests and 62 regression guards.
-- **AI meeting assistant:** Windows app with dual-channel Deepgram transcription,
-  Pinecone RAG over the user's documents and seven OAuth2 integrations (Gmail,
-  Calendar, Drive, HubSpot, Salesforce, Slack, Notion).
+- **AI loan agent on the phone:** applicants need guidance in their own language, and
+  staff time per call is costly. Built a voice agent that detects Hindi, Marathi,
+  Telugu or English, collects loan details and answers questions, at about
+  **₹7.5 per 4-minute call**.
+- **Natural conversation:** long silences made the agent feel broken. Measured every
+  stage, then cut reply time from 2.3–3.4 s to **0.85–1.5 s** with sentence streaming,
+  speculative generation and spoken acknowledgements.
+- **Document checks:** incomplete files waste time and storage. Added a checklist before
+  any upload, vision-LLM reading of PAN, Aadhaar, ITR and bank statements with an OCR
+  fallback, format validation and income cross-checks.
+- **Team CRM:** leads, calls and follow-ups needed one place and a clear owner. Built and
+  shipped it beside the existing admin, so nobody's daily work stopped.
+- **AI sales assistant:** reps lose selling time typing notes. Live transcription,
+  coaching and answers from the company's own documents, then CRM auto-fill for
+  Salesforce, HubSpot, Zoho and LeadSquared that a rep approves.
 
-<sub>Python · TypeScript · React 19 · FastAPI · vLLM · PEFT/QLoRA · CadQuery · KiCad · GCP</sub>
+<sub>Node.js · TypeScript · Next.js · PostgreSQL · Prisma · Qdrant · Deepgram · Sarvam · AWS S3</sub>
 
-Education loans and higher-ed ([upsy.in](https://upsy.in)).
+### Aatreus · Founding Member, AI Engineer · Feb 2026 – Jul 2026
+Real-time AI co-pilot for sales calls: [aatreus.com](https://www.aatreus.com)
 
-- **Sales agent:** real-time agentic assistant (Python, FastAPI, async) with a
-  **Qdrant RAG** pipeline, embeddings and long-term memory; Deepgram speech-to-text
-  for live call coaching; OAuth2 CRM sync with Salesforce, Zoho and LeadSquared.
-- **Loan agent:** multimodal voice agent that joins Meet / Zoom / Teams calls and
-  reads the shared screen to guide applicants through lender portals. Streaming
-  inference and incremental TTS cut time-to-first-response by ~60%.
-- **Phone line:** multilingual loan agent on a real number (Vobiz telephony,
-  Sarvam STT/TTS) that detects Hindi, Marathi, Telugu or English by itself, at
-  about ₹7.5 per 4-minute call.
-- **Document intelligence:** PAN, Aadhaar, ITR and bank statements read with
-  Claude / OpenRouter and a Tesseract OCR fallback, with salary-vs-bank-statement
-  cross-checks and LLM evals.
+- **Live call co-pilot:** deals are lost when a rep can't answer on the spot. Co-built a
+  Windows and macOS app that transcribes both sides of the call and streams answers from
+  the company's own documents.
+- **Less work after the call:** lead qualification (BANT), battlecards, follow-up email
+  drafts, CRM push and Slack summaries, connected by OAuth2 to Gmail, Calendar, Drive,
+  HubSpot, Salesforce, Slack and Notion.
+- **Trust and release speed:** wrong advice in a live call costs credibility, so built an
+  eval pipeline (golden dataset, format checks, regression gate, word-error-rate
+  monitoring) and one-click CI/CD for both installers.
 
-<sub>Python · Node.js · FastAPI · Qdrant · Deepgram · Sarvam · Claude · AWS S3</sub>
+<sub>Electron · C# / ASP.NET Core · Azure OpenAI · Deepgram · Pinecone · Supabase · GitHub Actions</sub>
 
 ### Super Sheldon · Full-Stack Developer · Dec 2025 – Feb 2026
-- Built [ForceX](https://github.com/eklavya2201/ForceX): file sharing with
-  one-time view/download links, expiry, passcodes and sender revocation; atomic
-  single-use tokens, hashed links and access audits; watermarked browser viewing
-  plus Windows and Android clients that block screenshots.
+- **[ForceX](https://github.com/eklavya2201/ForceX)** · [live](https://force-x-rho.vercel.app):
+  once you send a normal file link, you lose control of it. ForceX links open once,
+  expire, take a passcode, can be revoked and log every open. Viewers get watermarked
+  pages instead of the file, and the Windows and Android clients block screenshots.
+
+<sub>Python · Flask · SQLAlchemy · Kotlin</sub>
 
 ### Skills
-**AI:** LLM agents, tool calling, RAG, multimodal / vision, speech-to-text, OCR,
-LLM evals, prompt routing · **Training & serving:** LoRA / QLoRA, PEFT,
-Transformers, vLLM, AWQ / FP8, synthetic data, benchmarks · **Languages:**
-Python, TypeScript, JavaScript, Java, C#, C/C++, SQL · **Backend:** FastAPI,
-Node.js, Spring Boot, .NET, REST, WebSockets, SSE, MCP, OAuth2 · **Data & cloud:**
-Qdrant, Pinecone, PostgreSQL, SQLite, GCP (L4 GPUs), AWS, Docker, CI/CD
+**AI:** LLM agents, RAG, tool calling, MCP, voice AI (STT/TTS), vision, OCR, LLM evals,
+prompt routing, observability · **Training & serving:** LoRA / QLoRA, PEFT,
+Transformers, vLLM, AWQ, synthetic data, benchmarks · **Languages & frameworks:**
+Python, TypeScript, JavaScript, C#, Java, C++, SQL, FastAPI, Flask, Node.js, Next.js,
+React, .NET · **Data & cloud:** PostgreSQL, Redis, SQLite, Qdrant, Pinecone, GCP, AWS,
+Docker, CI/CD · **Product:** user journeys, competitor research, unit economics,
+pricing, build-vs-buy
 
-## The one I'm proudest of
+## Main project: ANTIHORIZN
+
+**Prompt to product, for hardware.** [Website](https://antihorizn.com) ·
+[Live studio](https://app.antihorizn.com) ·
+[Use it from Claude, ChatGPT or Cursor](https://antihorizn.com/mcp)
+
+- **Problem:** a hardware prototype needs separate electronics, CAD and sourcing skills.
+  One prompt now produces the 3D model, schematic, PCB, Gerbers, BOM, firmware and the
+  parts to buy.
+- **Reliability:** a board error means a wasted fabrication run, so the LLM proposes and
+  code decides. 100+ schematic, layout and mechanical rules feed a plan → build → check →
+  fix loop, with FreeRouting and KiCad for routing and fabrication files.
+- **Model cost:** QLoRA fine-tune of Qwen2.5-Coder-14B on 16.5k verified rows. Scored
+  **42/48 vs GPT-5.1's 35/48** on our CAD benchmark at about half the cost per part,
+  served with vLLM on one L4 GPU.
+- **Real parts:** a design only helps if its parts are real, so the library grew from 307
+  to **208,000+ parts** through automated pin, footprint and test-board checks.
+- **Growth:** an MCP server (40+ tools, OAuth 2.1 sign-in) puts it inside the AI apps
+  people already use; freemium pricing, payments, admin dashboard and a global CDN.
+
+<sub>Python · TypeScript · React 19 · FastAPI · vLLM · QLoRA · CadQuery · KiCad · MCP · GCP</sub>
+
+## The open-source one I'm proudest of
 
 ### [breakinggood](https://github.com/eklavya2201/breakinggood) — one command, any URL
 
@@ -117,17 +129,18 @@ site or scan a repo as a tool call. CI runs on Linux, macOS and Windows.
 <td width="50%" valign="top">
 
 **[TokenMeter](https://github.com/eklavya2201/Token-Meter)** · [live](https://tokenmeter.onrender.com)<br/>
-LLM cost router. Scores how hard a prompt is, sends it to the cheapest model
-that can handle it, caches repeats. 27.5% cheaper on a mixed benchmark. Drop-in
-`/v1/messages` proxy with budget guardrails.<br/>
+Teams pay frontier prices for easy prompts. This scores how hard a prompt is, sends
+it to the cheapest model that can handle it and caches repeats: 27.5% cheaper on a
+15-prompt benchmark. Drop-in `/v1/messages` proxy with per-user budgets.<br/>
 <sub>Python · FastAPI · SQLite</sub>
 
 </td>
 <td width="50%" valign="top">
 
 **[AgentTrace](https://github.com/eklavya2201/AgentTrace)** · [live](https://agenttrace-t8y9.onrender.com)<br/>
-Flight recorder for LLM agents. Every LLM call, tool call and decision with
-tokens, cost and latency, replayable as a timeline.<br/>
+When an agent fails, nobody can see why or what it cost. This records every LLM
+call, tool call and decision with tokens, cost and latency, replayable as a
+timeline.<br/>
 <sub>Python · FastAPI · SQLite</sub>
 
 </td>
