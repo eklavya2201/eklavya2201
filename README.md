@@ -9,10 +9,6 @@ task costs, what slows a team down. Then I build the fix, ship it and measure it
 LLM agents, voice AI, RAG, fine-tuned open models, evals and the product around
 them. B.Tech Computer Engineering at Thakur College (TCET), Mumbai, graduating 2028.
 
-## Work (the company code is private, so here's what it does)
-
-### Upsy Technologies · Software Engineer (AI/ML) · Jul 2026 – Present
-Education loans and higher-ed: [upsy.in](https://upsy.in) · [UPSY Higher Ed](https://highered.upsy.in)
 
 - **AI loan agent on the phone:** applicants need guidance in their own language, and
   staff time per call is costly. Built a voice agent that detects Hindi, Marathi,
