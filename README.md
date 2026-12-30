@@ -9,6 +9,11 @@ task costs, what slows a team down. Then I build the fix, ship it and measure it
 LLM agents, voice AI, RAG, fine-tuned open models, evals and the product around
 them. B.Tech Computer Engineering at Thakur College (TCET), Mumbai, graduating 2028.
 
+<img src="assets/world.svg" alt="3,129 GitHub contributions in 12 months drawn as a block world: 185 active days, 70 pull requests, 146 issues, best day 127" width="100%"/>
+
+<img src="assets/results.svg" alt="Measured results. CAD benchmark: our 14B model 42 of 48, GPT-5.1 35 of 48. Voice agent reply time: 2.3 to 3.4 seconds before, 0.85 to 1.5 after. TokenMeter: 27.5% cheaper on 15 prompts" width="100%"/>
+
+## Experience
 
 - **AI loan agent on the phone:** applicants need guidance in their own language, and
   staff time per call is costly. Built a voice agent that detects Hindi, Marathi,
