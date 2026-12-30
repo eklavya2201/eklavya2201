@@ -13,7 +13,7 @@ them. B.Tech Computer Engineering at Thakur College (TCET), Mumbai, graduating 2
 
 <img src="assets/results.svg" alt="Measured results. CAD benchmark: our 14B model 42 of 48, GPT-5.1 35 of 48. Voice agent reply time: 2.3 to 3.4 seconds before, 0.85 to 1.5 after. TokenMeter: 27.5% cheaper on 15 prompts" width="100%"/>
 
-**[Walk through my portfolio](https://eklavya-pandey.vercel.app)**: a small 3D block world where every building is
+**[Walk through my portfolio](https://eklavya2201.github.io)**: a small 3D block world where every building is
 something I built. It's [open source](https://github.com/eklavya2201/voxel-portfolio), so you can fork it and make your own.
 
 ## Experience
