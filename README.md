@@ -59,6 +59,9 @@ Real-time AI co-pilot for sales calls: [aatreus.com](https://www.aatreus.com)
 <sub>Python · Flask · SQLAlchemy · Kotlin</sub>
 
 ### Skills
+
+<img src="assets/skills.svg" alt="Skills as an inventory of blocks: AI, models, code and cloud. The full list is in the text below" width="100%"/>
+
 **AI:** LLM agents, RAG, tool calling, MCP, voice AI (STT/TTS), vision, OCR, LLM evals,
 prompt routing, observability · **Training & serving:** LoRA / QLoRA, PEFT,
 Transformers, vLLM, AWQ, synthetic data, benchmarks · **Languages & frameworks:**
@@ -72,6 +75,8 @@ pricing, build-vs-buy
 **Prompt to product, for hardware.** [Website](https://antihorizn.com) ·
 [Live studio](https://app.antihorizn.com) ·
 [Use it from Claude, ChatGPT or Cursor](https://antihorizn.com/mcp)
+
+<img src="assets/pipeline.svg" alt="How ANTIHORIZN runs: a mine cart goes from prompt to plan, build and check. If a check fails it goes round the fix loop, then on to files ready to make" width="100%"/>
 
 - **Problem:** a hardware prototype needs separate electronics, CAD and sourcing skills.
   One prompt now produces the 3D model, schematic, PCB, Gerbers, BOM, firmware and the
