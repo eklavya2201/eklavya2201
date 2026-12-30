@@ -1,4 +1,4 @@
-"""Generates assets/pipeline.svg and assets/skills.svg (original art, no game assets).
+"""Generates assets/pipeline.svg, assets/skills.svg and assets/breakinggood.svg (original art, no game assets).
 
 python tools/mine.py
 """
@@ -6,7 +6,7 @@ import pathlib
 import random
 
 from graphs import INK, W, block, frame, text
-from voxel import cloud, shade, text_width
+from voxel import cloud, hills, pixel_text, shade, text_width
 
 DARK, PAPER, WOOD = "#3b2a20", "#f4ead2", "#8a5a35"
 
@@ -99,7 +99,34 @@ def skills():
     return frame(H, label, "".join(out), "#5cb85c")
 
 
+def breakinggood():
+    H = 340
+    out = [cloud(0, 22, 9, 95, 50), cloud(0, 48, 6, 125, 100), hills(W, 262, ["#8fd18a", "#5cb85c", "#3f9e4a"])]
+    # terminal
+    out.append('<rect x="40" y="104" width="472" height="180" fill="#1a1d22"/><rect x="48" y="112" width="456" height="164" fill="#2b2f36"/>'
+               '<rect x="60" y="124" width="432" height="140" fill="#0e1a12"/><rect x="246" y="284" width="60" height="22" fill="#1a1d22"/>'
+               '<rect x="196" y="304" width="160" height="12" fill="#2b2f36"/>')
+    out.append(text("> NPX BREAKINGGOOD <URL>", 76, 142, 2.8, "#69db7c"))
+    out.append(text("> READING IT FIRST...", 76, 180, 2.8, "#c9ced6"))
+    out.append(text("> RUNNING", 76, 218, 2.8, "#c9ced6"))
+    out.append(f'<rect class="blink" x="{76 + text_width("> RUNNING", 2.8) + 10:.0f}" y="232" width="12" height="5" fill="#69db7c"/>'
+               "<style>.blink{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
+               "@media (prefers-reduced-motion:reduce){.blink{animation:none}}</style>")
+    # what goes in, what comes out
+    for y, a, b, c, col in ((104, "GITHUB LINK", "RISKS CHECKED", "THEN RUNNING", "#2f9e44"), (200, "ANY WEBSITE", "REBUILT IN REACT", "WITH A MOCK API", "#3d8bd9")):
+        for x, w in ((552, 226), (864, 296)):
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="84" fill="{WOOD}"/><rect x="{x + 6}" y="{y + 6}" width="{w - 12}" height="72" fill="{PAPER}"/>')
+        out.append(centred(a, 665, y + 32, 2.8, DARK, True))
+        out.append(centred(b, 1012, y + 17, 2.6, DARK, True) + centred(c, 1012, y + 47, 2.6, "#5c4636"))
+        for k in range(3):
+            out.append(block(792 + k * 22, y + 33, 18, col))
+    out.append(pixel_text("BREAKINGGOOD", 40, 30, 5, "#fffaf0", DARK, 4, bold=True))
+    out.append(text("ONE COMMAND, ANY URL", 552, 44, 3, INK, True))
+    return frame(H, "breakinggood: one command, any URL. A GitHub link is checked for risks, then run. Any website is rebuilt in React with a mock API.", "".join(out), "#a9d8ff")
+
+
 if __name__ == "__main__":
     assets = pathlib.Path(__file__).resolve().parent.parent / "assets"
     (assets / "pipeline.svg").write_text(pipeline(), encoding="utf-8")
     (assets / "skills.svg").write_text(skills(), encoding="utf-8")
+    (assets / "breakinggood.svg").write_text(breakinggood(), encoding="utf-8")

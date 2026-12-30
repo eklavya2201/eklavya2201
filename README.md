@@ -96,39 +96,21 @@ pricing, build-vs-buy
 
 ## The open-source one I'm proudest of
 
-### [breakinggood](https://github.com/eklavya2201/breakinggood) — one command, any URL
+<a href="https://github.com/eklavya2201/breakinggood"><img src="assets/breakinggood.svg" alt="breakinggood: one command, any URL. A GitHub link is checked for risks, then run. Any website is rebuilt in React with a mock API" width="100%"/></a>
 
-<a href="https://github.com/eklavya2201/breakinggood"><img src="assets/breakinggood-terminal.svg" alt="npx breakinggood https://tailwindcss.com" width="100%"/></a>
-
-Give it a GitHub link and it clones the repo, works out the stack, **reads the
-dependencies before running them** (install scripts, brand-new packages,
-`curl | bash` in hooks), fills in `.env`, installs and opens it in your browser.
-
-Give it a website and it opens the page in your own Chrome, captures screenshots,
-DOM, design tokens and every API response, then writes a Vite + React + Tailwind
-project that looks the same and fetches data the same way, with a mock server
-replaying what the real site sent back.
+**[breakinggood](https://github.com/eklavya2201/breakinggood)** gets a repo running without the setup pain, and reads its
+dependencies and install scripts **before** anything runs. Point it at a website
+instead and it writes a React + Tailwind version you can edit.
 
 ```bash
-npx breakinggood https://github.com/someone/some-app   # clone, check, run
-npx breakinggood https://some-website.com              # rebuild as React, run
+npx breakinggood <github-or-website-url>
 ```
 
-<p>
-  <a href="https://www.npmjs.com/package/breakinggood"><img src="https://img.shields.io/npm/v/breakinggood?style=flat-square&color=4ade80&labelColor=0b0f14" alt="npm"/></a>
-  <a href="https://github.com/eklavya2201/breakinggood/stargazers"><img src="https://img.shields.io/github/stars/eklavya2201/breakinggood?style=flat-square&color=4ade80&labelColor=0b0f14" alt="stars"/></a>
-  <a href="https://github.com/eklavya2201/breakinggood/network/members"><img src="https://img.shields.io/github/forks/eklavya2201/breakinggood?style=flat-square&color=4ade80&labelColor=0b0f14" alt="forks"/></a>
-  <a href="https://github.com/eklavya2201/breakinggood/graphs/contributors"><img src="https://img.shields.io/github/contributors/eklavya2201/breakinggood?style=flat-square&color=4ade80&labelColor=0b0f14" alt="contributors"/></a>
-  <a href="https://github.com/eklavya2201/breakinggood/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/eklavya2201/breakinggood/good%20first%20issue?style=flat-square&label=good%20first%20issues&color=4ade80&labelColor=0b0f14" alt="good first issues"/></a>
-</p>
+<a href="https://www.npmjs.com/package/breakinggood"><img src="https://img.shields.io/npm/v/breakinggood?style=flat-square&color=2f9e44&labelColor=3b2a20" alt="npm"/></a>
+<a href="https://github.com/eklavya2201/breakinggood/stargazers"><img src="https://img.shields.io/github/stars/eklavya2201/breakinggood?style=flat-square&color=2f9e44&labelColor=3b2a20" alt="stars"/></a>
+<a href="https://github.com/eklavya2201/breakinggood/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><img src="https://img.shields.io/github/issues/eklavya2201/breakinggood/good%20first%20issue?label=good%20first%20issues&style=flat-square&color=2f9e44&labelColor=3b2a20" alt="good first issues"/></a>
 
-Also ships as an MCP server (`breakinggood mcp`), so Claude / Cursor can capture a
-site or scan a repo as a tool call. CI runs on Linux, macOS and Windows.
-**There are open good-first-issues if you want to help.**
-
-| original | what it wrote |
-| --- | --- |
-| <img src="https://raw.githubusercontent.com/eklavya2201/breakinggood/main/docs/hn-original.png" alt="Hacker News"/> | <img src="https://raw.githubusercontent.com/eklavya2201/breakinggood/main/docs/hn-clone.png" alt="the clone"/> |
+<sub>Also an MCP server for Claude and Cursor · Linux, macOS, Windows · contributors welcome</sub>
 
 ## Other things I've built
 
