@@ -1,0 +1,27 @@
+name: Refresh graphs
+on:
+  schedule:
+    - cron: "17 1 * * *" # 06:47 in India
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  graphs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw from live contribution data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='{user(login:"eklavya2201"){contributionsCollection{totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > "$RUNNER_TEMP/contrib.json"
+          python3 tools/graphs.py "$RUNNER_TEMP/contrib.json"
+      - name: Commit if changed
+        run: |
+          git add assets/world.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution graph"
+          git push
