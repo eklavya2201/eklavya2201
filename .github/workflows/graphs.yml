@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Draw from live contribution data
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api graphql -f query='{user(login:"eklavya2201"){contributionsCollection{totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > "$RUNNER_TEMP/contrib.json"
+          gh api graphql -f query='{user(login:"eklavya2201"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > "$RUNNER_TEMP/contrib.json"
           python3 tools/graphs.py "$RUNNER_TEMP/contrib.json"
       - name: Commit if changed
         run: |

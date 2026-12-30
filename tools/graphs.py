@@ -1,6 +1,6 @@
 """Generates the blocky graphs under the header (original art, no game assets).
 
-gh api graphql -f query='{user(login:"eklavya2201"){contributionsCollection{totalPullRequestContributions totalIssueContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > contrib.json
+gh api graphql -f query='{user(login:"eklavya2201"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}' > contrib.json
 python tools/graphs.py contrib.json  ->  assets/world.svg, assets/results.svg
 """
 import json
@@ -88,7 +88,7 @@ def world(data):
     active = sum(d["contributionCount"] > 0 for d in days)
     out.append(pixel_text(total, 40, 34, 7, CREAM, "#3b2a20", 5, bold=True))
     out.append(text("CONTRIBUTIONS IN 12 MONTHS", 42, 104, 3, bold=True))
-    out.append(text(f'{active} ACTIVE DAYS  {c["totalPullRequestContributions"]} PULL REQUESTS  {c["totalIssueContributions"]} ISSUES', 42, 138, 2.4))
+    out.append(text(f'{active} ACTIVE DAYS', 42, 138, 2.4))
     out.append(text("EACH BLOCK IS A DAY. TALLER MEANS MORE. WATER MEANS NONE.", 40, H - 30, 2.4))
     span = f'{days[0]["date"]} to {days[-1]["date"]}'
     return frame(H, f"{total} GitHub contributions, {span}, drawn as a block world: {active} active days, busiest day {best['contributionCount']}", "".join(out), "#a9d8ff")
